@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: compression-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: compression-service
+  template:
+    metadata:
+      labels:
+        app: compression-service
+    spec:
+      containers:
+      - name: compression-service
+        image: <your-dockerhub-username>/compression-service:latest
+        ports:
+        - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: compression-service
+spec:
+  selector:
+    app: compression-service
+  ports:
+  - port: 8000
+    targetPort: 8000
+  type: ClusterIP
